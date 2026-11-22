@@ -44,4 +44,9 @@ extern view_dynamic_t dyn_view_startup;
 extern view_screen_t scr_startup;
 extern void scr_startup_handle(ak_msg_t* msg);
 
+// scr_piano_game
+extern view_dynamic_t dyn_view_item_piano_game;
+extern view_screen_t scr_piano_game;
+extern void scr_piano_game_handle(ak_msg_t* msg);
+
 #endif //__SCREENS_H__
