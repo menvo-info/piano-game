@@ -61,12 +61,12 @@ void scr_startup_handle(ak_msg_t* msg) {
 
 	case AC_DISPLAY_BUTTON_MODE_PRESSED: {
 		APP_DBG_SIG("AC_DISPLAY_BUTTON_MODE_PRESSED\n");
-		SCREEN_TRAN(scr_piano_game_handle, &scr_piano_game);
+		SCREEN_TRAN(scr_menu_game_handle, &scr_menu_game);
 	} break;
 
 	case AC_DISPLAY_SHOW_STARTUP_LOGO: {
 		APP_DBG_SIG("AC_DISPLAY_SHOW_STARTUP_LOGO\n");
-		SCREEN_TRAN(scr_piano_game_handle, &scr_piano_game);
+		SCREEN_TRAN(scr_menu_game_handle, &scr_menu_game);
 	} break;
 
 	default:
