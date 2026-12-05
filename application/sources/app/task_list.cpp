@@ -1,5 +1,7 @@
 #include "task_list.h"
 #include "timer.h"
+#include "game/piano_game/pn_game_keyboard.h"
+#include "game/piano_game/pn_game_note.h"
 
 const task_t app_task_table[] = {
 	/*************************************************************************/
@@ -27,6 +29,8 @@ const task_t app_task_table[] = {
 	{AR_GAME_ARROW_ID			,	TASK_PRI_LEVEL_4	,	ar_game_arrow_handle	},
 	{AR_GAME_BANG_ID			,	TASK_PRI_LEVEL_4	,	ar_game_bang_handle		},
 	{AR_GAME_SCREEN_ID			,	TASK_PRI_LEVEL_4	,	scr_archery_game_handle	},
+	{PN_GAME_KEYBOARD_ID			,	TASK_PRI_LEVEL_4	,	pn_game_keyboard_handle	},
+	{PN_GAME_NOTE_ID				,	TASK_PRI_LEVEL_4	,	pn_game_note_handle		},
 
 	/*************************************************************************/
 	/* LINK TASK */
