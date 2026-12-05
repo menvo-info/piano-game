@@ -206,7 +206,7 @@ void update_menu_screen_chosse() {
 void screen_tran_menu() {
 	switch (screen_menu.location) {
 	case 0:	{ // item 1
-		SCREEN_TRAN(scr_archery_game_handle,	&scr_archery_game	);
+		SCREEN_TRAN(scr_piano_game_handle, &scr_piano_game);
 	} break;
 
 	case 1:	{ // item 2
