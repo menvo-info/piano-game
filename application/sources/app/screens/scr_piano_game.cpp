@@ -1,3 +1,4 @@
+#include <string.h>
 #include "screens.h"
 static void view_scr_piano_game();
 
@@ -16,8 +17,24 @@ view_screen_t scr_piano_game = {
 };
 
 void view_scr_piano_game(){
+    // TODO 1: Điền sáu tên nốt; mỗi tên có hai chữ và ký tự kết thúc '\0'.
+    static const char note_names[6][4] = {
+        "SOL", "LA", "SI", "DO", "RE", "MI"
+    };
+
+    // TODO 2: Điền tham số rồi bỏ // ở hai dòng dưới.
+    view_render.setTextSize(1);
     for(int i=0;i<6;i++){
+        if(i==3){
+            view_render.fillRect(1 + i * 21, 52, 21, 12, WHITE);
+            view_render.setTextColor(BLACK);
+        } else {
+            view_render.setTextColor(WHITE);
+        }
         view_render.drawRect(1 + i * 21, 52, 21, 12, WHITE);
+        int text_x = (1 + i * 21) + (21 - strlen(note_names[i]) * 6) / 2;
+        view_render.setCursor(text_x, 54);
+        view_render.print(note_names[i]);
     }
 }
 
