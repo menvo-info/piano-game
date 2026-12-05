@@ -234,6 +234,27 @@ enum {
 };
 
 /*****************************************************************************/
+/*  Piano game signals and timer                                             */
+/*****************************************************************************/
+#define PN_GAME_DEFINE_SIG			(AR_GAME_DEFINE_SIG + 50)
+#define PN_GAME_TIME_TICK_INTERVAL	(80)
+
+// Dùng dải signal riêng vì Piano và Archery dùng chung task Display.
+enum {
+	PN_GAME_TIME_TICK = PN_GAME_DEFINE_SIG,
+	PN_GAME_OVER,
+	PN_GAME_KEYBOARD_SETUP,
+	PN_GAME_KEYBOARD_LEFT,
+	PN_GAME_KEYBOARD_RIGHT,
+	PN_GAME_KEYBOARD_FREE_HIT,
+	PN_GAME_KEYBOARD_UPDATE,
+	PN_GAME_KEYBOARD_FLASH,
+	PN_GAME_NOTE_SETUP,
+	PN_GAME_NOTE_RUN,
+	PN_GAME_NOTE_RESET,
+};
+
+/*****************************************************************************/
 /*  app function declare
  */
 /*****************************************************************************/
