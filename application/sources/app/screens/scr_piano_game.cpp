@@ -38,13 +38,20 @@ void view_scr_piano_game(){
     }
 }
 
-void scr_piano_game_handle(ak_msg_t* msg){
-    switch(msg->sig){
-        case SCREEN_ENTRY:
-            timer_remove_attr(AC_TASK_DISPLAY_ID, AC_DISPLAY_SHOW_IDLE);
-            break;
-        
-        default:
-            break;
-    }
+void scr_piano_game_handle(ak_msg_t* msg) {
+	switch (msg->sig) {
+	case SCREEN_ENTRY: {
+		APP_DBG_SIG("SCREEN_ENTRY\n");
+		timer_remove_attr(AC_TASK_DISPLAY_ID, AC_DISPLAY_SHOW_IDLE);
+	} break;
+
+	case AC_DISPLAY_BUTTON_MODE_LONG_PRESSED: {
+		APP_DBG_SIG("AC_DISPLAY_BUTTON_MODE_LONG_PRESSED\n");
+		// Giữ MODE để quay về menu.
+		SCREEN_TRAN(scr_menu_game_handle, &scr_menu_game);
+	} break;
+
+	default:
+		break;
+	}
 }
