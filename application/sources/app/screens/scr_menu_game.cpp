@@ -42,34 +42,34 @@ struct menu_items{
 };
 
 // Menu items name
-static char menu_items_name[NUMBER_MENU_ITEMS][20] = {
-	"   Piano Game   ",		// item 1
-	"   Setting        ",		// item 2
-	"   Charts         ",		// item 3
-	"   Exit           ",		// item 4
+static const char menu_items_name[NUMBER_MENU_ITEMS][20] = {
+	"   PLAY",
+	"   FREE PLAY",
+	"   SETTING",
+	"   HI-SCORE",
 };
 
 // Menu items icon
 static const uint8_t *menu_items_icon[NUMBER_MENU_ITEMS] = {
-	archery_icon,				// item 1
-	setting_icon,				// item 2
-	chart_icon,					// item 3
-	exit_icon,					// item 4
+	archery_icon,
+	archery_icon,
+	setting_icon,
+	chart_icon,
 };
 
 // Menu items size W
 uint8_t menu_items_icon_size_w[NUMBER_MENU_ITEMS] = {
-	15,							// item 1
-	16,							// item 2
-	17,							// item 3
-	16,							// item 4
+	15,
+	15,
+	16,
+	17,
 };
 
 uint8_t menu_items_icon_size_h[NUMBER_MENU_ITEMS] = {
-	15,							// item 1
-	16,							// item 2
-	16,							// item 3
-	16,							// item 4
+	15,
+	15,
+	16,
+	16,
 };
 
 // Menu items color
@@ -205,21 +205,26 @@ void update_menu_screen_chosse() {
 
 void screen_tran_menu() {
 	switch (screen_menu.location) {
-	case 0:	{ // item 1
+	case 0: {
+		APP_DBG_SIG("PLAY\n");
+		pn_game_mode = PN_MODE_SONG;
 		SCREEN_TRAN(scr_piano_game_handle, &scr_piano_game);
 	} break;
 
-	case 1:	{ // item 2
-		SCREEN_TRAN(scr_game_setting_handle,	&scr_game_setting	);
+	case 1: {
+		APP_DBG_SIG("FREE PLAY\n");
+		pn_game_mode = PN_MODE_FREE;
+		SCREEN_TRAN(scr_piano_game_handle, &scr_piano_game);
 	} break;
 
-	case 2:	{ // item 3
-		SCREEN_TRAN(scr_charts_game_handle,		&scr_charts_game	);
-	} break; 
+	case 2: {
+		APP_DBG_SIG("SETTING\n");
+		SCREEN_TRAN(scr_game_setting_handle, &scr_game_setting);
+	} break;
 
-	case 3: { // item 4
-		scr_idle_set_return_screen(scr_menu_game_handle, &scr_menu_game);
-		SCREEN_TRAN(scr_idle_handle,			&scr_idle			);
+	case 3: {
+		APP_DBG_SIG("HI-SCORE\n");
+		SCREEN_TRAN(scr_charts_game_handle, &scr_charts_game);
 	} break;
 	
 	default:
