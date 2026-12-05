@@ -7,6 +7,7 @@
 #include "scr_game_setting.h"
 #include "scr_idle.h"
 #include "scr_menu_game.h"
+#include "scr_piano_game.h"
 #include "scr_startup.h"
 
 // scr_archery_game
@@ -43,10 +44,5 @@ extern void scr_menu_game_handle(ak_msg_t* msg);
 extern view_dynamic_t dyn_view_startup;
 extern view_screen_t scr_startup;
 extern void scr_startup_handle(ak_msg_t* msg);
-
-// scr_piano_game
-extern view_dynamic_t dyn_view_item_piano_game;
-extern view_screen_t scr_piano_game;
-extern void scr_piano_game_handle(ak_msg_t* msg);
 
 #endif //__SCREENS_H__
