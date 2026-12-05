@@ -27,7 +27,9 @@ void pn_game_keyboard_handle(ak_msg_t* msg) {
 
 	case PN_GAME_KEYBOARD_FREE_HIT: {
 		APP_DBG_SIG("PN_GAME_KEYBOARD_FREE_HIT\n");
-		BUZZER_Enable(pn_game_key_frequency(pn_keyboard.cursor), PN_NOTE_SOUND);
+		if (!settingdata.silent) {
+			BUZZER_Enable(pn_game_key_frequency(pn_keyboard.cursor), PN_NOTE_SOUND);
+		}
 		pn_keyboard.flash_lane = pn_keyboard.cursor;
 		pn_keyboard.flash_ticks = PN_FLASH_TICKS;
 	} break;
